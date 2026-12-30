@@ -7,7 +7,7 @@ JAR=$SDK/platforms/android-34/android.jar
 PROJ=$HOME/workspace/bcs-pocket-android
 OUT=$PROJ/build; rm -rf $OUT; mkdir -p $OUT/classes $OUT/dex
 $BT/aapt2 compile --dir $PROJ/app/src/main/res -o $OUT/res.zip
-$BT/aapt2 link -o $OUT/base.apk -I $JAR --manifest $PROJ/app/src/main/AndroidManifest.xml -A $PROJ/app/src/main/assets $OUT/res.zip --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0
+$BT/aapt2 link -o $OUT/base.apk -I $JAR --manifest $PROJ/app/src/main/AndroidManifest.xml -A $PROJ/app/src/main/assets $OUT/res.zip --min-sdk-version 24 --target-sdk-version 34 --version-code 2 --version-name 1.1
 $JAVA_HOME/bin/javac -encoding UTF-8 -source 17 -target 17 -cp $JAR -d $OUT/classes $(find $PROJ/app/src/main/java -name '*.java')
 $BT/d8 --lib $JAR --min-api 24 --output $OUT/dex $(find $OUT/classes -name '*.class')
 cd $OUT && cp base.apk unsigned.apk && zip -q unsigned.apk -j dex/classes.dex
