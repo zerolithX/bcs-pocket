@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
     final Map<String, List<Q>> byExam = new LinkedHashMap<>();
     SharedPreferences sp;
     boolean dark = true;
-    Typeface fReg, fMed, fSemi, fExtra;
+    Typeface fReg, fMed, fSemi, fExtra, bMed, bBold, bExtra;
     TextView wrongBadge;
 
     // ---------- ui roots ----------
@@ -73,7 +73,9 @@ public class MainActivity extends Activity {
     TextView tvW(String s, int size, int color, int w) {
         TextView t = new TextView(this);
         t.setText(s); t.setTextSize(size); t.setTextColor(color);
-        t.setTypeface(w == 3 ? fExtra : w == 2 ? fSemi : w == 1 ? fMed : fReg);
+        boolean bn = s != null && s.chars().anyMatch(c -> c >= 0x0980 && c <= 0x09FF);
+        t.setTypeface(bn ? (w >= 3 ? bExtra : w == 2 ? bBold : bMed)
+                         : (w == 3 ? fExtra : w == 2 ? fSemi : w == 1 ? fMed : fReg));
         t.setLetterSpacing(w >= 2 ? -0.015f : 0f);
         t.setLineSpacing(0, 1.18f);
         return t;
@@ -99,7 +101,10 @@ public class MainActivity extends Activity {
             fMed = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-Medium.ttf");
             fSemi = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-SemiBold.ttf");
             fExtra = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-ExtraBold.ttf");
-        } catch (Exception e) { fReg = fMed = fSemi = fExtra = Typeface.DEFAULT; }
+            bMed = Typeface.createFromAsset(getAssets(), "fonts/BalooDa2-Medium.ttf");
+            bBold = Typeface.createFromAsset(getAssets(), "fonts/BalooDa2-Bold.ttf");
+            bExtra = Typeface.createFromAsset(getAssets(), "fonts/BalooDa2-ExtraBold.ttf");
+        } catch (Exception e) { fReg = fMed = fSemi = fExtra = bMed = bBold = bExtra = Typeface.DEFAULT; }
         loadQuestions();
         buildShell();
         showHome();
@@ -130,10 +135,10 @@ public class MainActivity extends Activity {
 
     // ---------- shell + animated bottom nav ----------
     void buildShell() {
-        LinearLayout root = col(); root.setBackgroundColor(bg());
+        FrameLayout root = new FrameLayout(this); root.setBackgroundColor(bg());
         content = new FrameLayout(this);
-        root.addView(content, lp(ViewGroup.LayoutParams.MATCH_PARENT, 0));
-        ((LinearLayout.LayoutParams) content.getLayoutParams()).weight = 1;
+        root.addView(content, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         FrameLayout navWrap = new FrameLayout(this);
         navWrap.setPadding(dp(14), dp(6), dp(14), dp(12));
@@ -187,7 +192,13 @@ public class MainActivity extends Activity {
         updateBadge();
         navBox.addView(navBar, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(navWrap);
+        navWrap.addView(navBox, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        FrameLayout.LayoutParams navLp = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        navLp.gravity = Gravity.BOTTOM;
+        root.addView(navWrap, navLp);
+        navWrap.bringToFront();
         setContentView(root);
         navBox.post(() -> movePill(navIndex, false));
     }
@@ -241,13 +252,15 @@ public class MainActivity extends Activity {
         content.removeAllViews();
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(bg());
+        sv.setClipToPadding(false);
+        sv.setPadding(0, 0, 0, dp(112));
         sv.addView(v);
         content.addView(sv, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     LinearLayout page() {
-        LinearLayout p = col(); p.setPadding(dp(18), dp(14), dp(18), dp(24));
+        LinearLayout p = col(); p.setPadding(dp(16), dp(12), dp(16), dp(24));
         return p;
     }
 
@@ -266,7 +279,7 @@ public class MainActivity extends Activity {
         });
         top.addView(theme);
         h.addView(top);
-        TextView b = tvW(big, 43, text(), 3);
+        TextView b = tvW(big, 38, text(), 3);
         b.setLetterSpacing(-0.03f); b.setLineSpacing(0, 1.02f);
         b.setPadding(0, dp(10), 0, dp(6));
         h.addView(b);
@@ -310,9 +323,9 @@ public class MainActivity extends Activity {
         GradientDrawable grad = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
             dark ? new int[]{Color.parseColor("#2E2A72"), Color.parseColor("#3B2A6B"), Color.parseColor("#6B4A5E")}
                  : new int[]{Color.parseColor("#5B4BC4"), Color.parseColor("#7A5BC7"), Color.parseColor("#B06A7A")});
-        grad.setCornerRadius(dp(36));
+        grad.setCornerRadius(dp(32));
         mixed.setBackground(grad);
-        mixed.setPadding(dp(20), dp(22), dp(18), dp(22));
+        mixed.setPadding(dp(16), dp(20), dp(14), dp(20)); mixed.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams mp = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         mp.setMargins(0, dp(14), 0, 0); mixed.setLayoutParams(mp);
         FrameLayout yCircle = new FrameLayout(this);
@@ -320,17 +333,18 @@ public class MainActivity extends Activity {
         IconView shIcon = new IconView(this, "shuffle", Color.parseColor("#3A2A00"));
         FrameLayout.LayoutParams sip = new FrameLayout.LayoutParams(dp(30), dp(30));
         sip.gravity = Gravity.CENTER; yCircle.addView(shIcon, sip);
-        mixed.addView(yCircle, lp(dp(64), dp(64)));
-        LinearLayout mText = col(); mText.setPadding(dp(16), 0, dp(8), 0);
-        TextView mt = tvW("Mixed Quiz —\n52nd Pattern", 25, Color.WHITE, 3);
+        mixed.addView(yCircle, lp(dp(60), dp(60)));
+        LinearLayout mText = col(); mText.setPadding(dp(12), 0, dp(6), 0); mText.setMinimumWidth(dp(132));
+        TextView mt = tvW("Mixed Quiz —\n52nd Pattern", 22, Color.WHITE, 3); mt.setMaxLines(2); mt.setSingleLine(false);
         mt.setLetterSpacing(-0.02f); mt.setLineSpacing(0, 1.08f);
         mText.addView(mt);
-        TextView ms = tvW("বাংলা · English ·\nবাংলাদেশ ·\nআন্তর্জাতিক · গণিত", 15, Color.parseColor("#D9D2F5"), 0);
+        TextView ms = tvW("বাংলা · English ·\nবাংলাদেশ ·\nআন্তর্জাতিক · গণিত", 14, Color.parseColor("#D9D2F5"), 0);
         ms.setPadding(0, dp(6), 0, 0); mText.addView(ms);
         mixed.addView(mText, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) mText.getLayoutParams()).weight = 1;
         Button play = btn("▷ 10–50 Q", Color.parseColor("#4A4266"), Color.WHITE);
-        play.setTextSize(15);
+        play.setTextSize(13); play.setSingleLine(true);
+        play.setPadding(dp(10), dp(8), dp(10), dp(8)); play.setMinWidth(0); play.setMinimumWidth(0);
         mixed.addView(play);
         mixed.setOnClickListener(v -> showSetup("Mixed Quiz — 52nd Pattern", mixedPool()));
         play.setOnClickListener(v -> showSetup("Mixed Quiz — 52nd Pattern", mixedPool()));
@@ -400,9 +414,9 @@ public class MainActivity extends Activity {
 
     LinearLayout statCard(String icon, String big, String small, String bgHex, String fgHex) {
         LinearLayout c = col();
-        c.setBackground(round(Color.parseColor(bgHex), 30));
-        c.setPadding(dp(16), dp(16), dp(10), dp(16));
-        LinearLayout.LayoutParams p = lp(0, dp(122));
+        c.setBackground(round(Color.parseColor(bgHex), 28));
+        c.setPadding(dp(14), dp(14), dp(8), dp(14));
+        LinearLayout.LayoutParams p = lp(0, dp(108));
         p.weight = 1; p.setMargins(dp(4), 0, dp(4), 0); c.setLayoutParams(p);
         LinearLayout top = row();
         top.addView(new IconView(this, icon, Color.parseColor(fgHex)), lp(dp(26), dp(26)));
@@ -531,6 +545,8 @@ public class MainActivity extends Activity {
         root.addView(head);
 
         ScrollView sv = new ScrollView(this);
+        sv.setClipToPadding(false);
+        sv.setPadding(0, 0, 0, dp(112));
         LinearLayout p = page();
         String[] letters = {"A", "B", "C", "D"};
         for (int i = 0; i < qs.size(); i++) {

@@ -1,6 +1,5 @@
 build/
-app/build/
 .gradle/
-local.properties
-*.keystore
 *.apk
+debug.keystore
+local.properties
