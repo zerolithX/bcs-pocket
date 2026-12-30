@@ -3,7 +3,8 @@ package com.bcspocket;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
-import android.graphics.Color;
+import android.graphics.*;
+import android.text.*;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -30,16 +31,18 @@ public class MainActivity extends Activity {
     final Map<String, List<Q>> byExam = new LinkedHashMap<>();
     SharedPreferences sp;
     boolean dark = true;
+    Typeface fReg, fMed, fSemi, fExtra;
+    TextView wrongBadge;
 
     // ---------- ui roots ----------
     FrameLayout content;
     LinearLayout navBar;
     View navPill;
     final List<LinearLayout> navItems = new ArrayList<>();
-    final List<TextView> navIcons = new ArrayList<>(), navLabels = new ArrayList<>();
+    final List<IconView> navIcons = new ArrayList<>(); final List<TextView> navLabels = new ArrayList<>();
     int navIndex = 0;
-    final String[] NAV = {"Subjects", "Years", "Mixed", "Wrong", "History"};
-    final String[] NAV_ICON = {"▦", "▤", "⇄", "✎", "◷"};
+    final String[] NAV = {"Subjects", "Years", "Mixed", "Wrong", "History", "Search"};
+    final String[] NAV_ICON = {"book", "calendar", "shuffle", "notebook", "history", "search"};
 
     // ---------- exam state ----------
     List<Q> examQs; int[] chosen; long deadline, examStart; String examTitle;
@@ -47,11 +50,12 @@ public class MainActivity extends Activity {
     boolean submitted;
 
     // colors
-    int bg() { return dark ? Color.parseColor("#161121") : Color.parseColor("#F7F7F4"); }
-    int card() { return dark ? Color.parseColor("#241C36") : Color.WHITE; }
+    int bg() { return dark ? Color.parseColor("#17131F") : Color.parseColor("#F7F7F4"); }
+    int card() { return dark ? Color.parseColor("#211A33") : Color.WHITE; }
+    int border() { return dark ? Color.parseColor("#3A2F52") : Color.parseColor("#E3E0EA"); }
     int card2() { return dark ? Color.parseColor("#2E2447") : Color.parseColor("#EEEEF2"); }
     int text() { return dark ? Color.parseColor("#F3EFFC") : Color.parseColor("#1A1A22"); }
-    int sub() { return dark ? Color.parseColor("#B9AED6") : Color.parseColor("#6B6B78"); }
+    int sub() { return dark ? Color.parseColor("#B7AAD4") : Color.parseColor("#6B6B78"); }
     int accent() { return dark ? Color.parseColor("#C9B8FF") : Color.parseColor("#5B4BC4"); }
     int onAccent() { return dark ? Color.parseColor("#241A45") : Color.WHITE; }
 
@@ -61,10 +65,17 @@ public class MainActivity extends Activity {
         GradientDrawable g = new GradientDrawable();
         g.setColor(color); g.setCornerRadius(dp(radius)); return g;
     }
-    TextView tv(String s, int size, int color, boolean bold) {
+    GradientDrawable roundS(int color, int radius, int stroke) {
+        GradientDrawable g = round(color, radius);
+        g.setStroke(dp(1), stroke); return g;
+    }
+    TextView tv(String s, int size, int color, boolean bold) { return tvW(s, size, color, bold ? 2 : 0); }
+    TextView tvW(String s, int size, int color, int w) {
         TextView t = new TextView(this);
         t.setText(s); t.setTextSize(size); t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTypeface(w == 3 ? fExtra : w == 2 ? fSemi : w == 1 ? fMed : fReg);
+        t.setLetterSpacing(w >= 2 ? -0.015f : 0f);
+        t.setLineSpacing(0, 1.18f);
         return t;
     }
     LinearLayout col() { LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); return l; }
@@ -75,7 +86,7 @@ public class MainActivity extends Activity {
     Button btn(String s, int bgC, int fgC) {
         Button b = new Button(this);
         b.setText(s); b.setTextColor(fgC); b.setTextSize(15); b.setAllCaps(false);
-        b.setTypeface(Typeface.DEFAULT_BOLD); b.setBackground(round(bgC, 99));
+        b.setTypeface(fSemi); b.setBackground(round(bgC, 99));
         b.setPadding(dp(18), dp(10), dp(18), dp(10)); return b;
     }
 
@@ -83,6 +94,12 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         sp = getSharedPreferences("bcs", MODE_PRIVATE);
         dark = sp.getBoolean("dark", true);
+        try {
+            fReg = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-Regular.ttf");
+            fMed = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-Medium.ttf");
+            fSemi = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-SemiBold.ttf");
+            fExtra = Typeface.createFromAsset(getAssets(), "fonts/NotoSans-ExtraBold.ttf");
+        } catch (Exception e) { fReg = fMed = fSemi = fExtra = Typeface.DEFAULT; }
         loadQuestions();
         buildShell();
         showHome();
@@ -119,34 +136,57 @@ public class MainActivity extends Activity {
         ((LinearLayout.LayoutParams) content.getLayoutParams()).weight = 1;
 
         FrameLayout navWrap = new FrameLayout(this);
-        navWrap.setPadding(dp(14), dp(6), dp(14), dp(14));
+        navWrap.setPadding(dp(14), dp(6), dp(14), dp(12));
         FrameLayout navBox = new FrameLayout(this);
-        navBox.setBackground(round(dark ? Color.parseColor("#211A33") : Color.WHITE, 99));
+        navBox.setBackground(roundS(dark ? Color.parseColor("#1E1830") : Color.WHITE, 40, border()));
         navPill = new View(this);
-        navPill.setBackground(round(accent(), 99));
-        navBox.addView(navPill, new FrameLayout.LayoutParams(dp(64), dp(52)));
-        ((FrameLayout.LayoutParams) navPill.getLayoutParams()).setMargins(dp(5), dp(5), 0, dp(5));
+        navPill.setBackground(round(dark ? Color.parseColor("#3A2C5E") : Color.parseColor("#E7E0FF"), 32));
+        navBox.addView(navPill, new FrameLayout.LayoutParams(dp(60), dp(64)));
+        ((FrameLayout.LayoutParams) navPill.getLayoutParams()).setMargins(dp(4), dp(6), 0, dp(6));
 
         navBar = row();
         navItems.clear(); navIcons.clear(); navLabels.clear();
         for (int i = 0; i < NAV.length; i++) {
             final int idx = i;
+            FrameLayout holder = new FrameLayout(this);
             LinearLayout item = col(); item.setGravity(Gravity.CENTER);
-            item.setPadding(0, dp(7), 0, dp(7));
-            TextView icon = tv(NAV_ICON[i], 19, i == navIndex ? onAccent() : sub(), true);
-            icon.setGravity(Gravity.CENTER);
-            TextView label = tv(NAV[i], 11, i == navIndex ? onAccent() : sub(), true);
+            item.setPadding(0, dp(9), 0, dp(9));
+            boolean center = i == 2;
+            IconView icon = new IconView(this, NAV_ICON[i],
+                center ? Color.parseColor("#2A1E52") : (i == navIndex ? text() : sub()));
+            int isz = center ? 26 : 23;
+            LinearLayout.LayoutParams ip = lp(dp(isz), dp(isz)); ip.gravity = Gravity.CENTER_HORIZONTAL;
+            if (center) {
+                FrameLayout circle = new FrameLayout(this);
+                circle.setBackground(round(Color.parseColor("#C9B8FF"), 99));
+                FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(dp(58), dp(58));
+                cp.gravity = Gravity.CENTER; circle.setLayoutParams(cp);
+                FrameLayout.LayoutParams iip = new FrameLayout.LayoutParams(dp(26), dp(26));
+                iip.gravity = Gravity.CENTER; circle.addView(icon, iip);
+                item.addView(circle);
+            } else item.addView(icon, ip);
+            TextView label = tvW(center ? "" : NAV[i], 12, i == navIndex ? text() : sub(), 2);
             label.setGravity(Gravity.CENTER);
-            label.setAlpha(i == navIndex ? 1f : 0.55f);
-            item.addView(icon); item.addView(label);
+            if (!center) item.addView(label);
             item.setOnClickListener(v -> selectNav(idx, true));
-            navBar.addView(item, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
-            ((LinearLayout.LayoutParams) item.getLayoutParams()).weight = 1;
+            holder.addView(item, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (i == 3) {
+                wrongBadge = tvW("", 10, Color.WHITE, 3);
+                wrongBadge.setGravity(Gravity.CENTER);
+                wrongBadge.setBackground(round(Color.parseColor("#FF7A7A"), 99));
+                FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(dp(19), dp(19));
+                bp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                bp.setMargins(dp(24), dp(3), 0, 0);
+                holder.addView(wrongBadge, bp);
+            }
+            navBar.addView(holder, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+            ((LinearLayout.LayoutParams) holder.getLayoutParams()).weight = 1;
             navItems.add(item); navIcons.add(icon); navLabels.add(label);
         }
+        updateBadge();
         navBox.addView(navBar, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        navWrap.addView(navBox);
         root.addView(navWrap);
         setContentView(root);
         navBox.post(() -> movePill(navIndex, false));
@@ -158,6 +198,7 @@ public class MainActivity extends Activity {
         ViewGroup.LayoutParams p = navPill.getLayoutParams();
         p.width = w - dp(10); navPill.setLayoutParams(p);
         float target = idx * w;
+        navPill.animate().alpha(idx == 2 ? 0f : 1f).setDuration(200).start();
         if (animate) navPill.animate().translationX(target).setDuration(420)
             .setInterpolator(new OvershootInterpolator(1.4f)).start();
         else navPill.setTranslationX(target);
@@ -168,8 +209,8 @@ public class MainActivity extends Activity {
         movePill(idx, true);
         for (int i = 0; i < NAV.length; i++) {
             boolean sel = i == idx;
-            navIcons.get(i).setTextColor(sel ? onAccent() : sub());
-            navLabels.get(i).setTextColor(sel ? onAccent() : sub());
+            if (i != 2) navIcons.get(i).setColor(sel ? text() : sub());
+            navLabels.get(i).setTextColor(sel ? text() : sub());
             navLabels.get(i).animate().alpha(sel ? 1f : 0.55f).setDuration(250).start();
             if (sel) { // spring icon scale
                 navIcons.get(i).setScaleX(0.6f); navIcons.get(i).setScaleY(0.6f);
@@ -186,9 +227,16 @@ public class MainActivity extends Activity {
         else if (idx == 1) showYears();
         else if (idx == 2) showSetup("Mixed Quiz — 52nd Pattern", mixedPool());
         else if (idx == 3) showWrong();
-        else showHistory();
+        else if (idx == 4) showHistory();
+        else showSearch();
     }
 
+    void updateBadge() {
+        if (wrongBadge == null) return;
+        int n = wrongIds().size();
+        wrongBadge.setText(String.valueOf(n));
+        wrongBadge.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
+    }
     void setScreen(View v) {
         content.removeAllViews();
         ScrollView sv = new ScrollView(this);
@@ -199,26 +247,28 @@ public class MainActivity extends Activity {
     }
 
     LinearLayout page() {
-        LinearLayout p = col(); p.setPadding(dp(20), dp(18), dp(20), dp(24));
+        LinearLayout p = col(); p.setPadding(dp(18), dp(14), dp(18), dp(24));
         return p;
     }
 
     LinearLayout header(String small, String big) {
         LinearLayout h = col();
         LinearLayout top = row();
-        TextView t = tv(small, 13, accent(), true);
+        TextView t = tvW(small, 15, accent(), 2);
         top.addView(t, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) t.getLayoutParams()).weight = 1;
-        Button theme = btn(dark ? "☀ Light" : "☾ Dark", card2(), text());
-        theme.setTextSize(13);
+        Button theme = btn(dark ? "☀  Light" : "☾  Dark", dark ? Color.parseColor("#241C3A") : Color.WHITE, text());
+        theme.setTextSize(14); theme.setBackground(roundS(dark ? Color.parseColor("#241C3A") : Color.WHITE, 99, border()));
+        theme.setPadding(dp(16), dp(7), dp(16), dp(7));
         theme.setOnClickListener(v -> {
             dark = !dark; sp.edit().putBoolean("dark", dark).apply();
             buildShell(); selectNav(navIndex, true);
         });
         top.addView(theme);
         h.addView(top);
-        TextView b = tv(big, 32, text(), true);
-        b.setPadding(0, dp(8), 0, dp(4));
+        TextView b = tvW(big, 43, text(), 3);
+        b.setLetterSpacing(-0.03f); b.setLineSpacing(0, 1.02f);
+        b.setPadding(0, dp(10), 0, dp(6));
         h.addView(b);
         return h;
     }
@@ -227,41 +277,106 @@ public class MainActivity extends Activity {
     void showHome() {
         LinearLayout p = page();
         p.addView(header("✦ BCS Preliminary · 10th–50th", "Ready for\ntoday's quiz?"));
-        p.addView(tv(all.size() + " previous-year questions. Pick 10–50, all on one timed page — answers + analysis after you submit.", 15, sub(), false));
+        TextView intro = tvW("5,342 previous-year questions. Pick 10–50, all on one timed page — answers + analysis after you submit.", 17, sub(), 0);
+        intro.setLineSpacing(0, 1.3f); p.addView(intro);
+        int answered0 = sp.getInt("answered", 0);
+        if (answered0 > 0) {
+            TextView cov = tvW("", 15, sub(), 0);
+            cov.setPadding(0, dp(14), 0, 0);
+            String today = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).format(new Date());
+            boolean doneToday = sp.getStringSet("days", new HashSet<>()).contains(today);
+            cov.setText("Covered " + Math.min(answered0, all.size()) + " / 5,342 · practiced "
+                + practicedLast7() + " of last 7 days"
+                + (doneToday ? "\nDone for today ✓ — extra practice is optional." : ""));
+            p.addView(cov);
+        }
 
-        // stats
-        LinearLayout stats = row(); stats.setPadding(0, dp(16), 0, dp(4));
+        LinearLayout stats = row(); stats.setPadding(0, dp(18), 0, dp(2));
         int wrongCount = wrongIds().size();
         int answered = sp.getInt("answered", 0), correct = sp.getInt("correct", 0);
         String acc = answered == 0 ? "—" : Math.round(100f * correct / answered) + "%";
-        stats.addView(statCard("♨ " + streak(), "day streak", "#FBE3B9", "#6B4A00"));
-        stats.addView(statCard("◎ " + acc, "accuracy · " + answered + " answered", "#CFF2D8", "#14532D"));
-        LinearLayout wc = statCard("✎ " + wrongCount, "wrong notebook →", "#FFD9E2", "#7A1030");
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).format(new Date());
+        boolean doneToday = sp.getStringSet("days", new HashSet<>()).contains(today);
+        stats.addView(statCard("flame", String.valueOf(streak()),
+            "day streak" + (doneToday ? " ·\ndone today ✓" : ""), "#FCE7BC", "#6B4A00"));
+        stats.addView(statCard("target", acc, "accuracy · " + answered + "\nanswered", "#D2F4DC", "#14532D"));
+        LinearLayout wc = statCard("notebook", String.valueOf(wrongCount), "wrong\nnotebook →", "#FFDCE5", "#7A1030");
         wc.setOnClickListener(v -> selectNav(3, true));
         stats.addView(wc);
         p.addView(stats);
 
-        // mixed card
-        LinearLayout mixed = col();
-        mixed.setBackground(round(dark ? Color.parseColor("#3B2E6E") : Color.parseColor("#5B4BC4"), 28));
-        mixed.setPadding(dp(20), dp(18), dp(20), dp(18));
+        // mixed card — gradient, yellow shuffle circle, translucent pill
+        LinearLayout mixed = row();
+        GradientDrawable grad = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            dark ? new int[]{Color.parseColor("#2E2A72"), Color.parseColor("#3B2A6B"), Color.parseColor("#6B4A5E")}
+                 : new int[]{Color.parseColor("#5B4BC4"), Color.parseColor("#7A5BC7"), Color.parseColor("#B06A7A")});
+        grad.setCornerRadius(dp(36));
+        mixed.setBackground(grad);
+        mixed.setPadding(dp(20), dp(22), dp(18), dp(22));
         LinearLayout.LayoutParams mp = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        mp.setMargins(0, dp(12), 0, 0); mixed.setLayoutParams(mp);
-        mixed.addView(tv("Mixed Quiz — 52nd Pattern", 21, Color.WHITE, true));
-        mixed.addView(tv("বাংলা · English · বাংলাদেশ · আন্তর্জাতিক · গণিত", 14, Color.parseColor("#D9D2F5"), false));
-        Button play = btn("▶  10–50 Q", Color.parseColor("#FFC24B"), Color.parseColor("#3A2A00"));
-        LinearLayout.LayoutParams pp = lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        pp.setMargins(0, dp(12), 0, 0); play.setLayoutParams(pp);
-        play.setOnClickListener(v -> showSetup("Mixed Quiz — 52nd Pattern", mixedPool()));
+        mp.setMargins(0, dp(14), 0, 0); mixed.setLayoutParams(mp);
+        FrameLayout yCircle = new FrameLayout(this);
+        yCircle.setBackground(round(Color.parseColor("#FFC24B"), 99));
+        IconView shIcon = new IconView(this, "shuffle", Color.parseColor("#3A2A00"));
+        FrameLayout.LayoutParams sip = new FrameLayout.LayoutParams(dp(30), dp(30));
+        sip.gravity = Gravity.CENTER; yCircle.addView(shIcon, sip);
+        mixed.addView(yCircle, lp(dp(64), dp(64)));
+        LinearLayout mText = col(); mText.setPadding(dp(16), 0, dp(8), 0);
+        TextView mt = tvW("Mixed Quiz —\n52nd Pattern", 25, Color.WHITE, 3);
+        mt.setLetterSpacing(-0.02f); mt.setLineSpacing(0, 1.08f);
+        mText.addView(mt);
+        TextView ms = tvW("বাংলা · English ·\nবাংলাদেশ ·\nআন্তর্জাতিক · গণিত", 15, Color.parseColor("#D9D2F5"), 0);
+        ms.setPadding(0, dp(6), 0, 0); mText.addView(ms);
+        mixed.addView(mText, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) mText.getLayoutParams()).weight = 1;
+        Button play = btn("▷ 10–50 Q", Color.parseColor("#4A4266"), Color.WHITE);
+        play.setTextSize(15);
         mixed.addView(play);
+        mixed.setOnClickListener(v -> showSetup("Mixed Quiz — 52nd Pattern", mixedPool()));
+        play.setOnClickListener(v -> showSetup("Mixed Quiz — 52nd Pattern", mixedPool()));
         p.addView(mixed);
 
-        LinearLayout weekly = listCard("🏆  Weekly Model Test", "50 mixed questions · 30:00 · 52nd pattern");
+        // weekly card
+        LinearLayout weekly = row();
+        weekly.setBackground(roundS(card(), 32, border()));
+        weekly.setPadding(dp(18), dp(18), dp(14), dp(18));
+        LinearLayout.LayoutParams wp = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wp.setMargins(0, dp(14), 0, 0); weekly.setLayoutParams(wp);
+        FrameLayout tCircle = new FrameLayout(this);
+        tCircle.setBackground(round(dark ? Color.parseColor("#342A55") : Color.parseColor("#E7E0FF"), 99));
+        IconView trophy = new IconView(this, "trophy", accent());
+        FrameLayout.LayoutParams tip = new FrameLayout.LayoutParams(dp(28), dp(28));
+        tip.gravity = Gravity.CENTER; tCircle.addView(trophy, tip);
+        weekly.addView(tCircle, lp(dp(58), dp(58)));
+        LinearLayout wText = col(); wText.setPadding(dp(16), 0, dp(6), 0);
+        wText.addView(tvW("Weekly Model Test", 20, text(), 3));
+        wText.addView(tvW("50 mixed questions · 30:00 · 52nd\npattern", 15, sub(), 0));
+        weekly.addView(wText, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) wText.getLayoutParams()).weight = 1;
+        weekly.addView(tvW("›", 28, sub(), 1));
         weekly.setOnClickListener(v -> startExam("Weekly Model Test", pick(mixedPool(), 50)));
         p.addView(weekly);
 
-        TextView sh = tv("Subjects", 20, text(), true);
-        sh.setPadding(0, dp(20), 0, dp(6)); p.addView(sh);
+        // segmented Subjects | Year-wise Sets
+        LinearLayout seg = row();
+        seg.setBackground(roundS(card(), 99, border()));
+        seg.setPadding(dp(5), dp(5), dp(5), dp(5));
+        LinearLayout.LayoutParams sgp = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sgp.setMargins(0, dp(16), 0, 0); seg.setLayoutParams(sgp);
+        TextView segA = tvW("Subjects", 16, Color.parseColor("#2A1E52"), 2);
+        segA.setGravity(Gravity.CENTER); segA.setBackground(round(Color.parseColor("#C9B8FF"), 99));
+        segA.setPadding(0, dp(13), 0, dp(13));
+        seg.addView(segA, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) segA.getLayoutParams()).weight = 1;
+        TextView segB = tvW("Year-wise Sets", 16, sub(), 2);
+        segB.setGravity(Gravity.CENTER); segB.setPadding(0, dp(13), 0, dp(13));
+        segB.setOnClickListener(v -> selectNav(1, true));
+        seg.addView(segB, lp(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) segB.getLayoutParams()).weight = 1;
+        p.addView(seg);
+
+        TextView sh = tvW("Subjects", 24, text(), 3);
+        sh.setPadding(0, dp(22), 0, dp(4)); p.addView(sh);
         for (Map.Entry<String, List<Q>> e : bySubject.entrySet()) {
             LinearLayout c = listCard(e.getKey(), e.getValue().size() + " questions  ›");
             c.setOnClickListener(v -> showTopics(e.getKey()));
@@ -269,27 +384,45 @@ public class MainActivity extends Activity {
         }
         p.addView(tv("\nAnswers are third-party, not an official BPSC key.", 12, sub(), false));
         setScreen(p);
+        updateBadge();
     }
 
-    LinearLayout statCard(String big, String small, String bgHex, String fgHex) {
+    int practicedLast7() {
+        Set<String> days = sp.getStringSet("days", new HashSet<>());
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+        Calendar cal = Calendar.getInstance(); int n = 0;
+        for (int i = 0; i < 7; i++) {
+            if (days.contains(f.format(cal.getTime()))) n++;
+            cal.add(Calendar.DAY_OF_YEAR, -1);
+        }
+        return n;
+    }
+
+    LinearLayout statCard(String icon, String big, String small, String bgHex, String fgHex) {
         LinearLayout c = col();
-        c.setBackground(round(Color.parseColor(bgHex), 24));
-        c.setPadding(dp(14), dp(14), dp(10), dp(14));
-        LinearLayout.LayoutParams p = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
+        c.setBackground(round(Color.parseColor(bgHex), 30));
+        c.setPadding(dp(16), dp(16), dp(10), dp(16));
+        LinearLayout.LayoutParams p = lp(0, dp(122));
         p.weight = 1; p.setMargins(dp(4), 0, dp(4), 0); c.setLayoutParams(p);
-        c.addView(tv(big, 19, Color.parseColor(fgHex), true));
-        c.addView(tv(small, 12, Color.parseColor(fgHex), false));
+        LinearLayout top = row();
+        top.addView(new IconView(this, icon, Color.parseColor(fgHex)), lp(dp(26), dp(26)));
+        TextView n = tvW(" " + big, 27, Color.parseColor(fgHex), 3);
+        top.addView(n);
+        c.addView(top);
+        TextView lab = tvW(small, 14, Color.parseColor(fgHex), 1);
+        lab.setPadding(0, dp(7), 0, 0); lab.setLineSpacing(0, 1.25f);
+        c.addView(lab);
         return c;
     }
 
     LinearLayout listCard(String title, String subtitle) {
         LinearLayout c = col();
-        c.setBackground(round(card(), 24));
-        c.setPadding(dp(18), dp(15), dp(18), dp(15));
+        c.setBackground(roundS(card(), 28, border()));
+        c.setPadding(dp(20), dp(17), dp(20), dp(17));
         LinearLayout.LayoutParams p = lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.setMargins(0, dp(10), 0, 0); c.setLayoutParams(p);
-        c.addView(tv(title, 16, text(), true));
-        c.addView(tv(subtitle, 13, sub(), false));
+        c.addView(tvW(title, 17, text(), 2));
+        TextView st = tvW(subtitle, 14, sub(), 0); st.setPadding(0, dp(3), 0, 0); c.addView(st);
         return c;
     }
 
@@ -423,7 +556,7 @@ public class MainActivity extends Activity {
                         if (j == oi) {
                             opts.get(j).setBackground(round(accent(), 14));
                             opts.get(j).setTextColor(onAccent());
-                            opts.get(j).setTypeface(Typeface.DEFAULT_BOLD);
+                            opts.get(j).setTypeface(fSemi);
                         } else opts.get(j).setAlpha(0.45f);
                     }
                     updateAnswered();
@@ -612,6 +745,39 @@ public class MainActivity extends Activity {
         setScreen(p);
     }
 
+    void showSearch() {
+        LinearLayout p = page();
+        p.addView(header("Search questions", "Search"));
+        EditText et = new EditText(this);
+        et.setHint("Type a word…");
+        et.setTextColor(text()); et.setHintTextColor(sub());
+        et.setTypeface(fMed); et.setTextSize(16);
+        et.setBackground(roundS(card(), 99, border()));
+        et.setPadding(dp(20), dp(14), dp(20), dp(14));
+        p.addView(et);
+        LinearLayout results = col(); p.addView(results);
+        et.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) {}
+            public void onTextChanged(CharSequence c, int a, int b, int d) {
+                results.removeAllViews();
+                String q = c.toString().trim().toLowerCase();
+                if (q.length() < 2) return;
+                int shown = 0;
+                for (Q item : all) {
+                    if (shown >= 50) break;
+                    if (item.q.toLowerCase().contains(q) || item.chapter.toLowerCase().contains(q)) {
+                        shown++;
+                        results.addView(listCard(item.q,
+                            item.exam + " · " + item.chapter + "\nAnswer: " + item.options[item.answer]));
+                    }
+                }
+                if (shown == 0) results.addView(tvW("\nNo question found.", 15, sub(), 0));
+            }
+            public void afterTextChanged(Editable e) {}
+        });
+        setScreen(p);
+    }
+
     // ---------- helpers ----------
     String fmtTime(int sec) { return String.format(Locale.ENGLISH, "%02d:%02d", sec / 60, sec % 60); }
     String fmtScore(double s) { return s == Math.floor(s) ? String.valueOf((int) s) : String.valueOf(s); }
@@ -632,4 +798,61 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() { stopTicker(); super.onDestroy(); }
+
+    // line icons drawn to match Space (book/calendar/shuffle/notebook/history/search/flame/target/trophy)
+    class IconView extends View {
+        final String type; int color;
+        IconView(android.content.Context ctx, String type, int color) {
+            super(ctx); this.type = type; this.color = color;
+        }
+        void setColor(int c) { color = c; invalidate(); }
+        @Override protected void onDraw(Canvas cv) {
+            float u = getWidth() / 24f;
+            Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
+            pt.setColor(color); pt.setStyle(Paint.Style.STROKE);
+            pt.setStrokeWidth(1.9f * u); pt.setStrokeCap(Paint.Cap.ROUND); pt.setStrokeJoin(Paint.Join.ROUND);
+            Path pa = new Path();
+            switch (type) {
+                case "book":
+                    pa.moveTo(12*u,6*u); pa.cubicTo(9*u,4*u,5*u,4*u,3*u,5*u); pa.lineTo(3*u,19*u);
+                    pa.cubicTo(5*u,18*u,9*u,18*u,12*u,20*u); pa.cubicTo(15*u,18*u,19*u,18*u,21*u,19*u);
+                    pa.lineTo(21*u,5*u); pa.cubicTo(19*u,4*u,15*u,4*u,12*u,6*u); pa.lineTo(12*u,20*u); break;
+                case "calendar":
+                    cv.drawRoundRect(new RectF(3*u,5*u,21*u,20*u),2*u,2*u,pt);
+                    pa.moveTo(3*u,10*u); pa.lineTo(21*u,10*u);
+                    pa.moveTo(8*u,3*u); pa.lineTo(8*u,7*u); pa.moveTo(16*u,3*u); pa.lineTo(16*u,7*u); break;
+                case "shuffle":
+                    pa.moveTo(3*u,7*u); pa.cubicTo(9*u,7*u,13*u,17*u,19*u,17*u);
+                    pa.moveTo(15*u,13*u); pa.lineTo(19*u,17*u); pa.lineTo(15*u,21*u);
+                    pa.moveTo(3*u,17*u); pa.cubicTo(7*u,17*u,9*u,14*u,11*u,12*u);
+                    pa.moveTo(15*u,7*u); pa.lineTo(19*u,7*u); pa.moveTo(15*u,3*u); pa.lineTo(19*u,7*u); pa.lineTo(15*u,11*u); break;
+                case "notebook":
+                    cv.drawRoundRect(new RectF(5*u,3*u,17*u,21*u),2*u,2*u,pt);
+                    pa.moveTo(9*u,3*u); pa.lineTo(9*u,21*u);
+                    pa.moveTo(13*u,16*u); pa.lineTo(20*u,9*u); pa.lineTo(22*u,11*u); pa.lineTo(15*u,18*u); pa.lineTo(12*u,19*u); pa.close(); break;
+                case "history":
+                    pa.addArc(new RectF(4*u,4*u,20*u,20*u), -60, 300);
+                    pa.moveTo(4*u,4*u); pa.lineTo(4*u,9*u); pa.lineTo(9*u,9*u);
+                    pa.moveTo(12*u,8*u); pa.lineTo(12*u,12*u); pa.lineTo(15*u,14*u); break;
+                case "search":
+                    cv.drawCircle(11*u,11*u,7*u,pt);
+                    pa.moveTo(16.5f*u,16.5f*u); pa.lineTo(21*u,21*u); break;
+                case "flame":
+                    pa.moveTo(12*u,3*u); pa.cubicTo(14*u,7*u,18*u,9*u,18*u,14*u);
+                    pa.cubicTo(18*u,18*u,15*u,21*u,12*u,21*u); pa.cubicTo(9*u,21*u,6*u,18*u,6*u,14*u);
+                    pa.cubicTo(6*u,11*u,8*u,9*u,9*u,7*u); pa.cubicTo(10*u,9*u,11*u,10*u,12*u,10*u);
+                    pa.cubicTo(12*u,8*u,12*u,5*u,12*u,3*u); break;
+                case "target":
+                    cv.drawCircle(12*u,12*u,9*u,pt); cv.drawCircle(12*u,12*u,5*u,pt);
+                    pt.setStyle(Paint.Style.FILL); cv.drawCircle(12*u,12*u,1.6f*u,pt); break;
+                case "trophy":
+                    pa.moveTo(7*u,4*u); pa.lineTo(17*u,4*u); pa.lineTo(17*u,10*u);
+                    pa.cubicTo(17*u,14*u,14*u,16*u,12*u,16*u); pa.cubicTo(10*u,16*u,7*u,14*u,7*u,10*u); pa.close();
+                    pa.moveTo(7*u,6*u); pa.cubicTo(4*u,6*u,4*u,11*u,7*u,11*u);
+                    pa.moveTo(17*u,6*u); pa.cubicTo(20*u,6*u,20*u,11*u,17*u,11*u);
+                    pa.moveTo(12*u,16*u); pa.lineTo(12*u,20*u); pa.moveTo(8*u,21*u); pa.lineTo(16*u,21*u); break;
+            }
+            cv.drawPath(pa, pt);
+        }
+    }
 }
