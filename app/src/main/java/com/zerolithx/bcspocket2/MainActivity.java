@@ -1,4 +1,4 @@
-package com.zerolithx.bcspocket;
+package com.zerolithx.bcspocket2;
 
 import android.app.Activity;
 import android.app.AlertDialog;

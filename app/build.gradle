@@ -1,7 +1,10 @@
-plugins { id 'com.android.application' }
+apply plugin: 'com.android.application'
 android {
-    namespace 'com.zerolithx.bcspocket'
+    namespace 'com.zerolithx.bcspocket2'
     compileSdk 34
-    defaultConfig { applicationId 'com.zerolithx.bcspocket'; minSdk 24; targetSdk 34; versionCode 2; versionName '1.1' }
-    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    defaultConfig { applicationId 'com.zerolithx.bcspocket2'; minSdk 24; targetSdk 33; versionCode 3; versionName '1.2' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    signingConfigs { debug { storeFile file('../debug.keystore'); storePassword 'android'; keyAlias 'debug'; keyPassword 'android' } }
+    buildTypes { debug { signingConfig signingConfigs.debug; v1SigningEnabled true; v2SigningEnabled true } }
+    packagingOptions { resources { excludes += ['META-INF/DEPENDENCIES'] } }
 }
