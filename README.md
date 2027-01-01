@@ -17,7 +17,13 @@ weak topics.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Made with Java](https://img.shields.io/badge/made%20with-Java%20%7C%20no%20frameworks-orange)](#tech-stack)
 
-<img src="docs/screenshot.png" width="300" alt="BCS Pocket home screen — dark Pixel-style UI with streak, accuracy, wrong notebook, Mixed Quiz and bottom navigation">
+<p align="center">
+<img src="docs/promo-1-home.png" width="180" alt="Home — all BCS questions in one app">
+<img src="docs/promo-2-subjects.png" width="180" alt="Subjects — topic-wise practice">
+<img src="docs/promo-3-quiz.png" width="180" alt="Quiz — real exam timer">
+<img src="docs/promo-4-result.png" width="180" alt="Result — score and weak topics">
+<img src="docs/promo-5-history.png" width="180" alt="History and search">
+</p>
 
 </div>
 
