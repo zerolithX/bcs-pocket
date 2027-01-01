@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCS Pocket — BCS Previous Year MCQ Practice</title>
+<meta name="description" content="5,342 previous-year BCS Preliminary MCQs (10th–50th). Subject & topic practice, year-wise full sets, timed exam sheet. Free, offline Android app + web quiz.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#17131f;--card:#221c31;--card2:#2a2340;--tx:#f4f1ff;--mut:#b8b0d4;--acc:#ffd166;--acc2:#8b7cf6;--grn:#2ecc71;--red:#ff6b6b;--line:#3a3355}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--acc)} .wrap{max-width:960px;margin:auto;padding:20px 16px 80px}
+.hero{display:flex;gap:20px;align-items:center;padding:28px 0 8px;flex-wrap:wrap}
+.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 12px 40px #0008}
+h1{font-size:40px;margin:0;letter-spacing:-.5px}.dev{color:var(--acc2);font-weight:700;margin:4px 0}
+.tag{color:var(--mut);margin:4px 0;max-width:560px;line-height:1.5}
+.stats{display:flex;gap:0;margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+.stat{flex:1;min-width:110px;text-align:center}.stat b{font-size:20px;display:block}.stat span{color:var(--mut);font-size:12px}
+.btn{display:inline-block;background:var(--grn);color:#062b16;font-weight:800;font-size:18px;padding:16px 34px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn2{display:inline-block;background:var(--card2);color:var(--tx);font-weight:700;padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid var(--line);cursor:pointer;font-size:16px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 6px}
+.note{color:var(--mut);font-size:13px;line-height:1.6}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:18px 2px;scroll-snap-type:x mandatory}
+.shots img{height:460px;border-radius:22px;scroll-snap-align:start;border:1px solid var(--line)}
+h2{margin:34px 0 12px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.55}
+.card b{font-size:17px}.card p{color:var(--mut);margin:6px 0 0;font-size:14px}
+ol{line-height:1.9;color:var(--mut)}ol b{color:var(--tx)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+td,th{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{color:var(--mut)}
+/* quiz */
+#quiz{display:none}.qhead{position:sticky;top:0;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#timer{font-size:24px;font-weight:800;color:var(--acc)}
+select,input{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;width:100%}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.ques{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;line-height:1.65}
+.ques .meta{color:var(--mut);font-size:12px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:15px;cursor:pointer;line-height:1.5}
+.opt.sel{border-color:var(--acc);background:#3d3358}
+.opt.right{border-color:var(--grn);background:#123524}.opt.wrong{border-color:var(--red);background:#3d1a24}
+.hint{color:var(--mut);font-size:14px;background:#1c1729;border-radius:10px;padding:12px;margin-top:10px;line-height:1.6}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pal button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);cursor:pointer}
+.pal button.done{background:var(--acc2);color:#fff}
+.score{font-size:44px;font-weight:900}
+footer{color:var(--mut);font-size:13px;margin-top:50px;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:560px){h1{font-size:32px}.shots img{height:400px}.hero img{width:88px;height:88px}}
+</style></head><body><div class="wrap">
+
+<div id="landing">
+ <div class="hero">
+  <img src="icon.png" alt="BCS Pocket icon">
+  <div>
+   <h1>BCS Pocket</h1>
+   <div class="dev">zerolithX · Education · Free · Open source</div>
+   <p class="tag">5,342 previous-year BCS Preliminary MCQs, 10th–50th BCS. Practice subject-wise, topic-wise, or sit a full year-wise set — timed, like the real exam sheet.</p>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><b>5,342</b><span>Questions</span></div>
+  <div class="stat"><b>10th–50th</b><span>BCS years</span></div>
+  <div class="stat"><b>10</b><span>Subjects</span></div>
+  <div class="stat"><b>61</b><span>Topics</span></div>
+  <div class="stat"><b>1.6 MB</b><span>APK size</span></div>
+  <div class="stat"><b>Offline</b><span>No internet needed</span></div>
+ </div>
+
+ <div class="btnrow">
+  <a class="btn" href="https://github.com/zerolithX/bcs-pocket/releases/download/v1.4/BCS-Pocket-v1.4.apk">⬇ Download APK v1.4</a>
+  <button class="btn2" onclick="showQuiz()">▶ Play web quiz</button>
+ </div>
+ <p class="note">Android 5.0+ · 1.6 MB · Free, no ads, no account. The APK is debug-signed (not from Play Store), so Android may ask you to allow “Install unknown apps” for your browser — that is normal for direct APK installs. Source code: <a href="https://github.com/zerolithX/bcs-pocket">github.com/zerolithX/bcs-pocket</a></p>
+
+ <div class="shots"><img src="screenshot.png" alt="BCS Pocket app screenshot"></div>
+
+ <h2>Features</h2>
+ <div class="grid">
+  <div class="card"><b>📚 Subject → Topic practice</b><p>বাংলা, English, বাংলাদেশ, আন্তর্জাতিক, গণিত, বিজ্ঞান and more — pick a topic, questions come shuffled from previous years.</p></div>
+  <div class="card"><b>🗓 Year-wise full sets</b><p>Sit the 10th to 50th BCS Preliminary paper as a full set.</p></div>
+  <div class="card"><b>⏱ Real exam pressure</b><p>All questions on one page, one timer (36 seconds per question). First answer stays — like the real sheet.</p></div>
+  <div class="card"><b>🎯 Honest scoring</b><p>+1 correct, −0.50 wrong, 0 skipped. Submit anytime and see full answers with explanations.</p></div>
+  <div class="card"><b>📊 Analysis & history</b><p>Weak topics, wrong-question notebook, result history and streak — inside the app.</p></div>
+  <div class="card"><b>🌙 Dark + light</b><p>Pixel-style dark UI with a light mode, Baloo Da Bangla font, animated bottom bar.</p></div>
+ </div>
+
+ <h2>How it works</h2>
+ <ol>
+  <li><b>Download & install</b> the APK above (allow unknown apps if asked).</li>
+  <li><b>Pick</b> a subject and topic — or a BCS year for a full set.</li>
+  <li><b>Choose</b> 10 / 15 / 20 / 30 / 50 questions. Timer starts.</li>
+  <li><b>Answer</b> on one page. Tap once — your first answer stays.</li>
+  <li><b>Submit</b> anytime. See score, correct answers, hints and weak topics.</li>
+ </ol>
+
+ <h2>Question bank</h2>
+ <table><tr><th>Subject</th><th>Questions</th></tr>
+ <tr><td>বাংলা ভাষা ও সাহিত্য</td><td>1,008</td></tr>
+ <tr><td>English Language &amp; Literature</td><td>977</td></tr>
+ <tr><td>বাংলাদেশ বিষয়াবলি</td><td>829</td></tr>
+ <tr><td>আন্তর্জাতিক বিষয়াবলি</td><td>743</td></tr>
+ <tr><td>গাণিতিক যুক্তি</td><td>564</td></tr>
+ <tr><td>সাধারণ বিজ্ঞান</td><td>517</td></tr>
+ <tr><td>মানসিক দক্ষতা</td><td>212</td></tr>
+ <tr><td>কম্পিউটার ও তথ্যপ্রযুক্তি</td><td>201</td></tr>
+ <tr><td>ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা</td><td>165</td></tr>
+ <tr><td>নৈতিকতা, মূল্যবোধ ও সুশাসন</td><td>126</td></tr></table>
+ <p class="note">Answers and hints are third-party compiled, not an official BPSC answer key. Old current-affairs answers are year-bound.</p>
+</div>
+
+<div id="quiz">
+ <div class="qhead"><button class="btn2" onclick="showLanding()">← App page</button><b>Web Quiz</b><span id="timer"></span></div>
+ <div id="setup">
+  <p class="note" id="loadmsg">Loading 5,342 questions…</p>
+  <div class="setup">
+   <div><label>Mode</label><select id="mode"><option value="mixed">Mixed (all subjects)</option><option value="subject">Subject / topic</option><option value="year">Year-wise full set</option></select></div>
+   <div><label>Subject</label><select id="subject"></select></div>
+   <div><label>Topic</label><select id="topic"></select></div>
+   <div><label>BCS year</label><select id="year"></select></div>
+   <div><label>Questions</label><select id="count"><option>10</option><option selected>15</option><option>20</option><option>30</option><option>50</option></select></div>
+  </div>
+  <button class="btn" id="start" onclick="startQuiz()" disabled>Start exam</button>
+  <p class="note">One page, one timer (36s/question). First tap stays. −0.50 per wrong answer. Submit anytime.</p>
+  <div id="history"></div>
+ </div>
+ <div id="exam" style="display:none">
+  <div class="pal" id="pal"></div>
+  <div id="qlist"></div>
+  <button class="btn" onclick="submitQuiz(false)">Submit exam</button>
+ </div>
+ <div id="result"></div>
+</div>
+
+<footer>BCS Pocket is free and open source (MIT) — <a href="https://github.com/zerolithX/bcs-pocket">source on GitHub</a>. Not affiliated with BPSC. Questions compiled from previous-year BCS Preliminary papers; answers are third-party, not an official key.</footer>
+</div>
+<script>
+let DATA=[],cur=[],ans=[],deadline=0,tick=null,submitted=false;
+const $=id=>document.getElementById(id);
+function showQuiz(){$('landing').style.display='none';$('quiz').style.display='block';window.scrollTo(0,0);if(!DATA.length)load();}
+function showLanding(){clearInterval(tick);$('quiz').style.display='none';$('landing').style.display='block';window.scrollTo(0,0);}
+async function load(){
+ try{DATA=await(await fetch('questions.json')).json();}catch(e){$('loadmsg').textContent='Could not load questions.json — check connection and reload.';return;}
+ $('loadmsg').textContent=DATA.length.toLocaleString()+' questions loaded.';
+ const subs=[...new Set(DATA.map(q=>q.subject))];
+ $('subject').innerHTML=subs.map(s=>`<option>${s}</option>`).join('');
+ const years=[...new Set(DATA.map(q=>q.exam))];
+ $('year').innerHTML=years.map(y=>`<option>${y}</option>`).join('');
+ fillTopics();$('subject').onchange=fillTopics;$('start').disabled=false;showHistory();
+}
+function fillTopics(){
+ const s=$('subject').value,ts=[...new Set(DATA.filter(q=>q.subject===s).map(q=>q.chapter))];
+ $('topic').innerHTML='<option value="">All topics</option>'+ts.map(t=>`<option>${t}</option>`).join('');
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){
+ const mode=$('mode').value;let pool=DATA;
+ if(mode==='subject'){pool=DATA.filter(q=>q.subject===$('subject').value&&(!$('topic').value||q.chapter===$('topic').value));}
+ if(mode==='year'){pool=DATA.filter(q=>q.exam===$('year').value);}
+ const n=mode==='year'?pool.length:Math.min(+$('count').value,pool.length);
+ cur=shuffle([...pool]).slice(0,n);ans=new Array(n).fill(-1);submitted=false;
+ $('setup').style.display='none';$('result').innerHTML='';$('exam').style.display='block';
+ $('pal').innerHTML=cur.map((_,i)=>`<button id="p${i}" onclick="document.getElementById('q${i}').scrollIntoView({behavior:'smooth'})">${i+1}</button>`).join('');
+ $('qlist').innerHTML=cur.map((q,i)=>`<div class="ques" id="q${i}"><div class="meta">${i+1}. ${q.exam} · ${q.subject} · ${q.chapter}</div><b>${q.q}</b>${
+   q.options.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pick(${i},${j})">${'ABCD'[j]}. ${o}</button>`).join('')}</div>`).join('');
+ deadline=Date.now()+n*36000;clearInterval(tick);
+ tick=setInterval(()=>{const s=Math.max(0,Math.round((deadline-Date.now())/1000));
+  $('timer').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · '+ans.filter(a=>a>=0).length+'/'+n;
+  if(s<=0)submitQuiz(true);},250);
+ window.scrollTo(0,0);
+}
+function pick(i,j){if(submitted||ans[i]>=0)return;ans[i]=j;$('o'+i+'_'+j).classList.add('sel');$('p'+i).classList.add('done');}
+function submitQuiz(auto){
+ if(submitted)return;
+ const blank=ans.filter(a=>a<0).length;
+ if(!auto&&blank&&!confirm(blank+' question(s) unanswered. Submit anyway?'))return;
+ submitted=true;clearInterval(tick);
+ let right=0,wrong=0;const weak={};
+ cur.forEach((q,i)=>{if(ans[i]===q.answer)right++;else if(ans[i]>=0){wrong++;weak[q.chapter]=(weak[q.chapter]||0)+1;}
+  $('o'+i+'_'+q.answer).classList.add('right');
+  if(ans[i]>=0&&ans[i]!==q.answer)$('o'+i+'_'+ans[i]).classList.add('wrong');
+  if(q.hint)$('q'+i).insertAdjacentHTML('beforeend',`<div class="hint">💡 ${q.hint}</div>`);});
+ const score=(right-wrong*0.5).toFixed(1);
+ const hist=JSON.parse(localStorage.getItem('bcsHist')||'[]');
+ hist.unshift({d:new Date().toLocaleString(),n:cur.length,right,wrong,score});localStorage.setItem('bcsHist',JSON.stringify(hist.slice(0,20)));
+ $('result').innerHTML=`<div class="card" style="margin:18px 0"><div class="score">${score} / ${cur.length}</div>
+  <p>✅ Correct ${right} · ❌ Wrong ${wrong} (−0.50 each) · ⏭ Skipped ${blank}</p>
+  ${Object.keys(weak).length?'<p>Needs practice: '+Object.entries(weak).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' ('+v+')').join(', ')+'</p>':''}
+  <button class="btn2" onclick="location.reload()">New exam</button></div>`;
+ $('result').scrollIntoView({behavior:'smooth'});
+}
+function showHistory(){
+ const hist=JSON.parse(localStorage.getItem('bcsHist')||'[]');if(!hist.length)return;
+ $('history').innerHTML='<h2>Your web results</h2>'+hist.map(h=>`<div class="card" style="margin:8px 0"><b>${h.score}/${h.n}</b> · ✅ ${h.right} ❌ ${h.wrong} · <span class="note">${h.d}</span></div>`).join('');
+}
+</script></body></html>
