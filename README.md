@@ -4,25 +4,25 @@
 
 # BCS Pocket
 
-**All previous-year BCS Preliminary questions in your pocket — real exam pressure, one timed page.**
+**BCS + Bank + Govt Grade 9–11 previous-year MCQs in your pocket — real exam pressure, one timed page.**
 
-5,342 questions from the 10th–50th BCS, organised by subject, topic and year.
-Pick 10–50 questions, face them all on one page against the clock, submit when
-you are ready, and get answers, explanations and an honest analysis of your
-weak topics.
+25,009 previous-year questions in 3 segments. Every MCQ shows the exam it came
+from in brackets — `[24th BCS]`, `[Agrani Bank Senior Officer 2017]`,
+`[NSI Assistant Director 2025]`. Pick 10–50 questions, face them all on one
+page against the clock, submit when you are ready, and get answers and an
+honest analysis of your weak topics. Fully offline, no account, no ads.
 
 [![Release](https://img.shields.io/github/v/release/zerolithX/bcs-pocket?label=release&color=7c5cff)](https://github.com/zerolithX/bcs-pocket/releases)
 [![Android](https://img.shields.io/badge/Android-5.0%2B-3ddc84?logo=android&logoColor=white)](#download)
-[![Questions](https://img.shields.io/badge/questions-5%2C342-f5b301)](#question-bank)
+[![Questions](https://img.shields.io/badge/questions-25%2C009-f5b301)](#question-bank)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Made with Java](https://img.shields.io/badge/made%20with-Java%20%7C%20no%20frameworks-orange)](#tech-stack)
 
 <p align="center">
-<img src="docs/promo-1-home.png" width="180" alt="Home — all BCS questions in one app">
-<img src="docs/promo-2-subjects.png" width="180" alt="Subjects — topic-wise practice">
-<img src="docs/promo-3-quiz.png" width="180" alt="Quiz — real exam timer">
-<img src="docs/promo-4-result.png" width="180" alt="Result — score and weak topics">
-<img src="docs/promo-5-history.png" width="180" alt="History and search">
+<img src="docs/promo-1-home.png" width="170" alt="Home — 3 segments: BCS, Bank, Other Grade 9/10">
+<img src="docs/promo-2-subjects.png" width="170" alt="Subjects — topic-wise practice">
+<img src="docs/promo-3-quiz.png" width="170" alt="Quiz — bracket exam tag on every MCQ">
+<img src="docs/promo-4-result.png" width="170" alt="Result — score and analysis">
+<img src="docs/promo-5-grade.png" width="170" alt="Govt Grade 9/10/11 exam sets">
 </p>
 
 </div>
@@ -32,129 +32,99 @@ weak topics.
 ## Download
 
 Grab the latest APK from [**Releases**](https://github.com/zerolithX/bcs-pocket/releases/latest)
-(currently **v1.4**), allow *Install unknown apps* for your file manager, and install.
+(currently **v2.3**), allow *Install unknown apps* for your file manager, and install.
 Works offline — the full question bank is embedded in the app. Android 5.0 (API 21) or newer.
 
 > The APK is debug-signed for direct installation; it is not on the Play Store yet.
 
-## Why BCS Pocket?
+Website: **https://bcspocket.github.io/**
 
-Most MCQ apps drip-feed one question at a time, which creates no exam pressure
-and hides how you actually manage time. BCS Pocket works like the real
-Preliminary paper: **the whole set is in front of you, the clock is running,
-your first answer stands, and nothing is revealed until you submit.**
+## 3 segments
+
+| Segment | Questions | What is inside |
+|---|---:|---|
+| **BCS** | 5,306 | 10th–50th BCS Preliminary, subject → chapter practice + year-wise full sets |
+| **Bank** | 6,910 | Bangladesh Bank, combined/state-owned banks and private banks — subject practice + exam sets |
+| **Other Grade 9/10** | 12,793 | Govt & autonomous posts, with a Grade 9 / 10 / 11 filter inside (8,121 / 3,747 / 925) |
+| **Total** | **25,009** | Every MCQ tagged with its source exam in brackets |
 
 ## Features
 
 | | |
 |---|---|
-| 📚 **5,342 previous-year questions** | 10th–50th BCS Preliminary, embedded for full offline use |
-| 🗂️ **Subject → topic practice** | 10 subjects, ~60 topics — e.g. গণিত → শতকরা, বাংলাদেশ → সংবিধান |
-| 📅 **Year-wise full sets** | Sit a complete 10th, 11th, … 50th BCS preliminary paper |
-| 🔀 **Mixed Quiz — 52nd pattern** | বাংলা · English · বাংলাদেশ · আন্তর্জাতিক · গণিত, shuffled like the upcoming exam |
-| 🏆 **Weekly model test** | 50 mixed questions in 30:00, 52nd-pattern style |
-| ⏱️ **One-page timed exam** | 10 / 15 / 20 / 30 / 50 questions, all on a single scrollable page |
-| 🧭 **Question palette** | Answered / unanswered at a glance, tap any number to jump |
-| 📝 **Wrong notebook** | Every mistake is saved automatically for targeted revision |
-| 📊 **Result analysis** | Score, subject breakdown, weak / needs-practice topics |
-| 🔍 **Smart search** | Find any question across the whole bank instantly |
-| 🔥 **Streak & history** | Daily streak, accuracy, and a reviewable record of every attempt |
-| 🌗 **Dark + light themes** | Pixel-style dark UI with a remembered light-mode toggle |
-| 🔤 **Baloo Da 2 Bangla** | Bangla text set in Baloo Da 2; English in Noto Sans |
+| 🏷️ **Bracket exam tag** | Every MCQ shows where it came from — `[24th BCS]`, `[Uttara Bank Probationary Officer 2021]`, `[Petrobangla Assistant Manager 2024]` |
+| 🗂️ **Subject practice per segment** | বাংলা, English, গাণিতিক যুক্তি, GK, ICT, Analytical and more, inside each segment |
+| 📅 **Exam-wise full sets** | Sit a real past paper: a BCS year, a bank exam, or a Grade 9/10/11 post |
+| ⏱️ **One-page timed exam** | 10 / 15 / 20 / 30 / 50 questions on a single page, 36 seconds per question |
+| ✍️ **First answer stays** | Your first tap is final, like marking the OMR sheet |
+| 📊 **Result & analysis** | Score with −0.50 per wrong answer, subject breakdown, weak topics |
+| 📝 **Wrong notebook** | Every mistake saved automatically for targeted revision |
+| 🔍 **Search** | Find any question across all 25,009, by topic, post or exam name |
+| 🔥 **History & streak** | Past results, accuracy and a daily streak, saved on your phone |
+| 🌗 **Dark + light** | Both themes, remembered |
+| 🔤 **Hind Siliguri** | Bangla and English set in Hind Siliguri, bundled offline |
+| 📴 **Fully offline** | No account, no ads, no network needed |
 
 ## How a quiz works
 
-1. **Choose** a subject topic, a year-wise set, the Mixed Quiz, or the weekly model test.
-2. **Pick the size** — 10, 15, 20, 30 or 50 questions. Time is set at **36 seconds per question**,
-   the real Preliminary pace:
-
-   | Questions | 10 | 15 | 20 | 30 | 50 |
-   |---|---|---|---|---|---|
-   | Time | 6:00 | 9:00 | 12:00 | 18:00 | 30:00 |
-
-3. **Answer on one page.** Questions are shuffled from the previous-year bank.
-   Your **first tap is final** — like marking the OMR sheet, an answer cannot be changed.
-4. **Submit whenever you are done** — after 30 seconds or at the last second.
-   If time runs out, the paper is submitted automatically, exactly once.
-5. **Get the full result:** score with **−0.50 per wrong answer** (skips cost nothing),
-   the correct answer, an explanation/hint and the source exam for every question,
-   plus a breakdown of which topics need practice. Mistakes go to your wrong notebook.
+1. **Choose a segment** — BCS, Bank, or Other Grade 9/10.
+2. **Pick** a subject, a chapter, or a full exam set, then the size:
+   10, 15, 20, 30 or 50 questions (6:00 to 30:00 on the clock).
+3. **Answer on one page.** Your first tap is final.
+4. **Submit anytime.** If time runs out, the paper submits automatically.
+5. **Review** — score, correct answers, weak topics, wrong notebook.
 
 ## Question bank
 
-| Subject | Questions |
-|---|---:|
-| বাংলা ভাষা ও সাহিত্য | 1,008 |
-| English Language & Literature | 977 |
-| বাংলাদেশ বিষয়াবলি | 829 |
-| আন্তর্জাতিক বিষয়াবলি | 743 |
-| গাণিতিক যুক্তি | 564 |
-| সাধারণ বিজ্ঞান | 517 |
-| মানসিক দক্ষতা | 212 |
-| কম্পিউটার ও তথ্যপ্রযুক্তি | 201 |
-| ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা | 165 |
-| নৈতিকতা, মূল্যবোধ ও সুশাসন | 126 |
-| **Total** | **5,342** |
+Questions are previous-year MCQs collected from publicly accessible sources.
+Coverage is large but **not literally every bank and Grade 9/10/11 exam held
+since 2005** — some papers exist only in paid books or login-only apps, and
+some Grade-segment questions come from post-labelled sources without a year
+(those show the post name only; no year is invented).
 
-> ⚠️ **Data note:** questions are compiled from previous-year BCS Preliminary papers.
-> Answers and hints come from third-party sources, **not** an official BPSC answer key,
-> so an occasional answer may differ from the official one. Some source papers are
-> incomplete (e.g. the 19th BCS set is partial) and old current-affairs answers are
-> bound to their exam year. Found a wrong answer? Please open an issue.
+Answers are third-party compiled, **not official answer keys** from BPSC,
+Bangladesh Bank or any recruiting authority. A few old current-affairs
+answers were correct only for their exam year.
 
 ## Build from source
 
-Requirements: JDK 17 and the Android SDK (compile SDK 34), or Android Studio.
+The app is a React + TypeScript web UI (`web/`) bundled into a small Android
+WebView shell (`android/`). The question bank is compiled into the JS bundle,
+so the app needs no network and no runtime file fetch.
 
 ```bash
-git clone https://github.com/zerolithX/bcs-pocket.git
-cd bcs-pocket
-./build-apk.sh        # produces the debug APK
+# 1. Web bundle (Bun)
+cd web
+bun add bun-plugin-tailwind react react-dom lucide-react
+bun run build.mjs          # outputs web/dist
+
+# 2. Copy the bundle into the Android assets
+cp -r dist/* ../android/app/src/main/assets/
+
+# 3. APK (JDK 17 + Android SDK build-tools 34)
+cd ../android
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_SDK=$HOME/Android/Sdk
+export KEYSTORE=/path/to/your/debug.keystore   # never commit a keystore
+./build-apk.sh             # outputs android/BCS-Pocket-v2.3.apk
 ```
 
-Or open the project in **Android Studio** and press ▶ Run.
-The debug signing config expects a `debug.keystore` in the project root
-(git-ignored); Android Studio generates one automatically, or create it with:
+## Changelog
 
-```bash
-keytool -genkeypair -v -keystore debug.keystore -alias debug \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass android -keypass android -dname "CN=BCS Pocket"
-```
+### v2.3
+- 3 segments: BCS (5,306) + Bank (6,910) + Other Grade 9/10 with Grade 9/10/11
+  filter (12,793) = **25,009 MCQs**
+- Bracket exam tag on every MCQ
+- Hind Siliguri font, bundled offline
+- Fixed the v2.1 infinite "Loading questions" bug (question bank now compiled
+  into the app bundle, zero runtime fetch)
+- Full bug audit: 9 bugs fixed (mid-exam save, search ranking, duplicate
+  questions in a set, setup count cap, Android back button, and more)
 
-## Tech stack
-
-- **Pure Java** (Java 8), single-activity app — no UI framework, no third-party libraries
-- Programmatic Android Views with a custom Pixel-style design system
-- Question bank as embedded JSON (`app/src/main/assets/questions.json`), fully offline
-- Progress, history and wrong notebook stored locally in `SharedPreferences`
-- Fonts: [Baloo Da 2](https://fonts.google.com/specimen/Baloo+Da+2) (Bangla, OFL) + Noto Sans (English)
-- `minSdk 21` · `targetSdk 33` · `compileSdk 34` · package `com.zerolithx.bcspocket3`
-
-## Project structure
-
-```
-bcs-pocket/
-├── app/src/main/
-│   ├── java/com/zerolithx/bcspocket3/MainActivity.java   # the whole app
-│   ├── assets/questions.json                            # 5,342 questions
-│   ├── assets/fonts/                                    # Baloo Da 2 + Noto Sans
-│   └── res/                                             # launcher icons
-├── docs/                                                # README icon + screenshot
-├── build-apk.sh                                         # one-command APK build
-└── LICENSE                                              # MIT
-```
-
-## Contributing
-
-Contributions are welcome — especially **answer corrections** with a source,
-missing questions from incomplete years, and UI polish.
-
-1. Fork the repo and create a branch.
-2. Make your change (for data fixes, edit `questions.json` and note the exam + question).
-3. Open a pull request describing what changed and why.
+### v1.4 (history)
+- BCS-only release: 5,342 questions, 10th–50th BCS.
 
 ## License
 
-[MIT](LICENSE) © zerolithX. Question content belongs to its respective sources;
-this project is for personal study and is not affiliated with BPSC.
+[MIT](LICENSE). Question content belongs to the respective exam authorities
+and third-party compilers; it is included for study purposes.

@@ -1,5 +1,7 @@
-build/
-.gradle/
+*.keystore
+*.jks
+android/build/
+web/dist/
+node_modules/
 *.apk
-debug.keystore
-local.properties
+.DS_Store
