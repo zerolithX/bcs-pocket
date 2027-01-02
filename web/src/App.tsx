@@ -47,13 +47,15 @@ type WrongItem = ApiResponse<typeof api, "getWrongNotebook">["items"][number];
 type SearchResult = ApiResponse<typeof api, "searchQuestions">["results"][number];
 
 type Mode = "chapter" | "subject" | "year" | "mixed52" | "wrong";
-type SegmentKey = "bcs" | "bank" | "grade";
+type SegmentKey = "bcs" | "bank" | "grade" | "grade1213" | "grade1420";
 type SegmentData = Home["segments"][number];
 
 const SEGMENT_LABELS: Record<string, string> = {
   bcs: "BCS",
   bank: "Bank",
   grade: "Other Grade 9/10",
+  grade1213: "Govt Grade 12-13",
+  grade1420: "Govt Grade 14-20",
 };
 
 // Topic/subject/mixed quizzes: user picks 10/15/20/30/50 questions, all on
@@ -216,10 +218,10 @@ export function App() {
 
   const inTest = view.kind === "test";
   useEffect(() => {
+    if (view.kind === "test") return; // TestScreen owns back (quit dialog); do not overwrite it
     const w = window as unknown as { __bcsHandleBack?: () => boolean };
     w.__bcsHandleBack = () => {
       if (view.kind === "home") return false;
-      if (view.kind === "test") return true; // TestScreen handler opens quit dialog
       goHome();
       return true;
     };
@@ -529,6 +531,8 @@ const SEGMENT_STYLES: Record<string, { bg: string; fg: string; icon: typeof Book
   bcs: { bg: "linear-gradient(145deg,#d9ccff,#b7a8ff)", fg: "#2c1a72", icon: BookOpen },
   bank: { bg: "linear-gradient(145deg,#c9f2d4,#93e2ae)", fg: "#0b4a26", icon: Landmark },
   grade: { bg: "linear-gradient(145deg,#ffd9a8,#ffb37e)", fg: "#5c3200", icon: Trophy },
+  grade1213: { bg: "linear-gradient(145deg,#ffc7dd,#f79ac2)", fg: "#5c0a2e", icon: Trophy },
+  grade1420: { bg: "linear-gradient(145deg,#bfe3ff,#8ec9f5)", fg: "#0a3556", icon: Trophy },
 };
 
 function SegmentFilterChips(props: {
@@ -541,6 +545,8 @@ function SegmentFilterChips(props: {
     { key: "bcs", label: "BCS" },
     { key: "bank", label: "Bank" },
     { key: "grade", label: "Grade 9/10" },
+    { key: "grade1213", label: "Grade 12-13" },
+    { key: "grade1420", label: "Grade 14-20" },
   ];
   return (
     <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label={props.label}>
@@ -584,7 +590,7 @@ function HomeScreen(props: {
       <header className="pt-6">
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--accent)]">
-            <Sparkles size={16} /> BCS · Bank · Govt Grade 9–11
+            <Sparkles size={16} /> BCS · Bank · Govt Grade 9–20
           </p>
           <button
             type="button"
@@ -603,11 +609,11 @@ function HomeScreen(props: {
         </h1>
         <p className="mt-2 text-base text-[var(--dim)]">
           {home ? home.totalQuestions.toLocaleString("en-US") : "…"} previous-year questions in
-          3 segments. Every MCQ shows its exam in brackets — [24th BCS], [Agrani Bank …],
+          5 segments. Every MCQ shows its exam in brackets — [24th BCS], [Agrani Bank …],
           [NSI …]. Pick 10–50, one timed page, answers + analysis after you submit.
         </p>
         <p className="mt-2 text-sm font-semibold">
-          Covered {p?.covered ?? 0} / {home ? home.totalQuestions.toLocaleString("en-US") : "25,009"}
+          Covered {p?.covered ?? 0} / {home ? home.totalQuestions.toLocaleString("en-US") : "32,963"}
           <span className="font-normal text-[var(--dim)]">
             {" "}· practiced {p?.weekDays ?? 0} of last 7 days
           </span>
@@ -767,7 +773,7 @@ function SegmentScreen(props: {
         onBack={props.onBack}
       />
 
-      {seg.grades.length > 0 && segKey === "grade" && (
+      {seg.grades.length > 0 && (segKey === "grade" || segKey === "grade1213" || segKey === "grade1420") && (
         <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Grade filter">
           {[{ grade: 0, count: seg.count }, ...seg.grades].map((g) => (
             <button
@@ -995,7 +1001,7 @@ function SegmentScreen(props: {
                     <span className="block text-xs text-[var(--dim)]">
                       full set · {fmtClock(e.count * SECONDS_PER_Q)} limit
                       {e.grade ? ` · Grade ${e.grade}` : ""}
-                      {segKey === "grade" && !e.year ? " · year not in source" : ""}
+                      {(segKey === "grade" || segKey === "grade1213" || segKey === "grade1420") && !e.year ? " · year not in source" : ""}
                     </span>
                   </span>
                   <span className="text-right">
@@ -2300,7 +2306,7 @@ function ReviewScreen(props: {
   const result: FinishedTest = {
     title: sessionTitle(r),
     mode,
-    segment: (["bcs", "bank", "grade"].includes(r.segment) ? r.segment : "bcs") as SegmentKey,
+    segment: (["bcs", "bank", "grade", "grade1213", "grade1420"].includes(r.segment) ? r.segment : "bcs") as SegmentKey,
     subject: r.subject,
     chapter: r.chapter,
     questions: data.questions,
@@ -2405,7 +2411,7 @@ function WrongScreen(props: {
       )}
       {items.length > 0 && segment === "" && (
         <p className="mt-4 px-1 text-center text-sm text-[var(--dim)]">
-          Pick BCS, Bank or Grade 9/10 above to practice that segment&apos;s mistakes.
+          Pick BCS, Bank, Grade 9/10, Grade 12-13 or Grade 14-20 above to practice that segment&apos;s mistakes.
         </p>
       )}
 
@@ -2519,7 +2525,7 @@ function SearchScreen(props: { segments: SegmentData[]; onBack: () => void }) {
 
   return (
     <div>
-      <BackHeader title="Search questions" subtitle="Question, exam tag, topic or subject — BCS, Bank and Grade 9–11" onBack={props.onBack} />
+      <BackHeader title="Search questions" subtitle="Question, exam tag, topic or subject — BCS, Bank, Grade 9–11, 12–13 and 14–20" onBack={props.onBack} />
 
       <form
         className="mt-4"
@@ -2569,6 +2575,8 @@ function SearchScreen(props: { segments: SegmentData[]; onBack: () => void }) {
           <option value="bcs">BCS</option>
           <option value="bank">Bank</option>
           <option value="grade">Other Grade 9/10</option>
+          <option value="grade1213">Govt Grade 12-13</option>
+          <option value="grade1420">Govt Grade 14-20</option>
         </select>
         <label htmlFor="search-subject" className="mt-3 block text-sm font-semibold text-[var(--dim)]">
           Subject

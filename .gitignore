@@ -1,7 +1,15 @@
+# Signing secrets — NEVER commit these
 *.keystore
 *.jks
-android/build/
-web/dist/
+*.pem
+*.key
+.env
+.env.*
+local.properties
+
+# Build output / caches
 node_modules/
-*.apk
-.DS_Store
+dist/
+build/
+.gradle/
+*.idsig

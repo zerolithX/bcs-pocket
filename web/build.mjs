@@ -1,5 +1,3 @@
-// Build the web bundle with Bun + Tailwind plugin.
-// bun add bun-plugin-tailwind react react-dom lucide-react  (see README)
 import tailwindPlugin from "bun-plugin-tailwind";
 const result = await Bun.build({
   entrypoints: ["./index.html"],

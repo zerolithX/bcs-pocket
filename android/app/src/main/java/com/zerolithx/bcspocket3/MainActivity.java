@@ -17,17 +17,28 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
-        s.setDatabaseEnabled(true);
+        // Hardened v2.5.1: all data is compiled into the bundle, so the
+        // WebView needs no content-provider access and no cross-file /
+        // universal file-URL access. Only the packaged asset page loads.
         s.setAllowFileAccess(true);
-        s.setAllowContentAccess(true);
+        s.setAllowContentAccess(false);
+        // Needed for the packaged module bundle under file:///android_asset;
+        // universal access (any origin reading files) stays OFF.
         s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
-        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setMediaPlaybackRequiresUserGesture(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                // Offline app: only packaged assets may load; block any
+                // external navigation attempt.
+                return url == null || !url.startsWith("file:///android_asset/");
+            }
+        });
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
         // Always load fresh: restoring a saved WebView state can resurrect a

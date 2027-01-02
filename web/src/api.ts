@@ -3,7 +3,7 @@
 // fetch() of a 12MB file:// asset hangs/fails in Android WebView, which left
 // v2.1 stuck on "Loading questions…"). User data: localStorage + memory fallback.
 import ROWS_JSON from "../questions.json";
-type Segment = "bcs" | "bank" | "grade";
+type Segment = "bcs" | "bank" | "grade" | "grade1213" | "grade1420";
 interface Question { id:number; segment:Segment; subject:string; chapter:string; q:string; options:string[]; answer:number; hint:string; tag:string; exam:string; post:string; year:number|null; grade:number|null; }
 type Row = [number,string,string,string,string,string[],number,string,string,string,string,number|null,number|null];
 
@@ -27,6 +27,8 @@ const SEGMENTS: {key:Segment;label:string;sublabel:string}[] = [
   { key:"bcs", label:"BCS", sublabel:"10th–50th BCS preliminary" },
   { key:"bank", label:"Bank", sublabel:"Bangladesh Bank · combined · private banks" },
   { key:"grade", label:"Other Grade 9/10", sublabel:"Govt & autonomous posts · Grade 9, 10, 11" },
+  { key:"grade1213", label:"Govt Grade 12-13", sublabel:"Primary teacher · computer operator · Grade 12–13" },
+  { key:"grade1420", label:"Govt Grade 14-20", sublabel:"Office assistant · MLSS · driver · Grade 14–20" },
 ];
 const SUBJECT_ORDER = ["বাংলা ভাষা ও সাহিত্য","বাংলা","English Language & Literature","English","বাংলাদেশ বিষয়াবলি","আন্তর্জাতিক বিষয়াবলি","সাধারণ জ্ঞান","ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা","সাধারণ বিজ্ঞান","কম্পিউটার ও তথ্যপ্রযুক্তি","ICT/Computer","গাণিতিক যুক্তি","Analytical/IQ","Finance & Banking","মানসিক দক্ষতা","নৈতিকতা, মূল্যবোধ ও সুশাসন","Other"];
 const MIXED52_SUBJECTS = ["বাংলা ভাষা ও সাহিত্য","English Language & Literature","বাংলাদেশ বিষয়াবলি","আন্তর্জাতিক বিষয়াবলি","গাণিতিক যুক্তি"];
