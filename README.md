@@ -39,6 +39,29 @@ Works offline — the full question bank is embedded in the app. Android 5.0 (AP
 
 Website: **https://bcspocket.github.io/**
 
+## 🛡 Safety declaration
+
+**Why does Android / Play Protect warn?** BCS Pocket is debug-signed and not on
+the Play Store yet, so Android may show an “unknown developer / install unknown
+apps” warning when you sideload it. That is a sideload warning — it does not
+mean a virus was found.
+
+- **Permissions: none.** No internet, contacts, files, camera, microphone or
+  location permission. Fully offline — no account, no ads, no tracking.
+- **Open source:** full source is in this repo. Inside the APK there are only
+  the app screens and question data — no native (`.so`) libraries.
+- **Verify the exact file (v2.3 APK SHA-256):**
+  `fd867e87b6556ba759b76e34cd152b5a454b6935089b88f4ed544ee60e447c54`
+  Check this hash yourself on
+  [VirusTotal](https://www.virustotal.com/gui/file/fd867e87b6556ba759b76e34cd152b5a454b6935089b88f4ed544ee60e447c54)
+  before installing.
+
+![Safety check](docs/safety-check.png)
+
+> Honest note: no software can be guaranteed 100% risk-free. We publish the
+> hash and source so you can verify instead of trusting a claim.
+
+
 ## 3 segments
 
 | Segment | Questions | What is inside |
